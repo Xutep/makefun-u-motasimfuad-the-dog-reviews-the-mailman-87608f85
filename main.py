@@ -28,6 +28,11 @@ def main() -> None:
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(text)
+    # Read-back verification: the file must hold exactly what was written.
+    with open(OUTPUT_PATH, "r", encoding="utf-8") as f:
+        written = f.read()
+    if written != text:
+        raise ValueError("read-back mismatch: entry.txt differs from REVIEW")
 
 
 if __name__ == "__main__":
